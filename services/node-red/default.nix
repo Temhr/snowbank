@@ -200,7 +200,7 @@ in {
             User = cfg.user;
             Group = cfg.group;
             WorkingDirectory = cfg.dataDir;
-            ExecStart = "${pkgs.nodePackages.node-red}/bin/node-red --userDir ${cfg.dataDir} --port ${toString cfg.port}";
+            ExecStart = "${pkgs.node-red}/bin/node-red --userDir ${cfg.dataDir} --port ${toString cfg.port}";
             Restart = "on-failure";
             RestartSec = "10s";
           }
