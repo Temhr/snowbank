@@ -3,6 +3,7 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      node-red = ["servc--node-red"];
     };
     mk = names:
       (inputs.nixpkgs.lib.nixosSystem {
