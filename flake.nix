@@ -5,6 +5,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    hermes-agent.url = "github:NousResearch/hermes-agent/v2026.8.3";
   };
 
   outputs = inputs @ {flake-parts, ...}:

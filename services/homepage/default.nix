@@ -1,20 +1,20 @@
 {self, ...}: let
   snow = self.lib.snow;
 in {
-  flake.lib.serviceRegistry = import ./_internals/service-registry.nix;
-
   flake.nixosModules.servc--homepage = {
     config,
     lib,
     pkgs,
-    allHosts,
-    hostMeta,
     ...
   }: let
     cfg = config.snow.services.homepage;
 
     # Import configurations from their respective nix files
-    servicesConfig = import ./_internals/services.nix {inherit allHosts config hostMeta;};
+    servicesConfig = import ./_internals/services.nix {
+      allHosts = config.snow.services.homepage.hosts;
+      hostMeta = {address = config.snow.services.homepage.selfAddress;};
+      inherit config;
+    };
     widgetsConfig = import ./_internals/widgets.nix {inherit config;};
     settingsConfig = import ./_internals/settings.nix {inherit config;};
 
@@ -33,6 +33,18 @@ in {
       snow.services.homepage = {
         # REQUIRED: Enable the service
         enable = lib.mkEnableOption "Homepage service";
+
+        hosts = lib.mkOption {
+          type = lib.types.attrsOf (lib.types.submodule {options.address = lib.mkOption {type = lib.types.str;};});
+          default = {};
+          description = "All fleet hosts, keyed by host name.";
+        };
+
+        selfAddress = lib.mkOption {
+          type = lib.types.str;
+          default = "127.0.0.1";
+          description = "Address of the host this instance runs on.";
+        };
 
         # OPTIONAL: Port to listen on (default: 3000)
         port = lib.mkOption {

@@ -3,10 +3,10 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      comfyui = ["servc--comfyui" "servc--comfyui-extensions" "servc--comfyui-models"];
       homepage = ["servc--homepage"];
       glance = ["servc--glance"];
-      #hermes = ["servc--hermes"];
-      comfyui = ["servc--comfyui"];
+      hermes = ["servc--hermes"];
       ollama = ["servc--ollama"];
       waydroid = ["servc--waydroid"];
       wifi-hotspot = ["servc--wifi-hotspot"];

@@ -5,13 +5,12 @@ in {
     config,
     lib,
     pkgs,
-    allHosts,
     ...
   }: let
     cfg = config.snow.services.glance;
 
     # Import the pages configuration from _glance-pages.nix
-    pagesConfig = import ./_glance-pages.nix {inherit allHosts;};
+    pagesConfig = import ./_glance-pages.nix {allHosts = config.snow.services.glance.hosts;};
 
     # Convert pages to a JSON file (will be converted to YAML in preStart)
     pagesJsonFile =
@@ -25,6 +24,12 @@ in {
       snow.services.glance = {
         # REQUIRED: Enable the service
         enable = lib.mkEnableOption "Glance dashboard service";
+
+        hosts = lib.mkOption {
+          type = lib.types.attrsOf (lib.types.submodule {options.address = lib.mkOption {type = lib.types.str;};});
+          default = {};
+          description = "Hosts shown on the Glance pages, keyed by host name.";
+        };
 
         # OPTIONAL: Port to listen on (default: 3004)
         port = lib.mkOption {
