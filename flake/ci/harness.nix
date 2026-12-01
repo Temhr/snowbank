@@ -3,6 +3,19 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      homepage = ["servc--homepage"];
+      glance = ["servc--glance"];
+      #hermes = ["servc--hermes"];
+      comfyui = ["servc--comfyui"];
+      ollama = ["servc--ollama"];
+      waydroid = ["servc--waydroid"];
+      wifi-hotspot = ["servc--wifi-hotspot"];
+      #matrix = ["servc--matrix"];
+      home-assistant = ["servc--home-assistant"];
+      syncthing = ["servc--syncthing"];
+      zola = ["servc--zola"];
+      wiki-js = ["servc--wiki-js"];
+      bookstack = ["servc--bookstack"];
       node-red = ["servc--node-red"];
     };
     mk = names:

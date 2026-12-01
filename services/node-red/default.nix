@@ -1,4 +1,3 @@
-# nixlab/modules/nixos/node-red.nix
 {self, ...}: let
   snow = self.lib.snow;
 in {
