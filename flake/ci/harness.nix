@@ -3,6 +3,7 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      fleet-gitops = ["servc--fleet-gitops"];
       comfyui = ["servc--comfyui" "servc--comfyui-extensions" "servc--comfyui-models"];
       homepage = ["servc--homepage"];
       glance = ["servc--glance"];
