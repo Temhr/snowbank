@@ -12,8 +12,8 @@
     "zola" = config.snow.services.zola.enable or false;
     "alertmanager" = config.snow.services.alertmanager.enable or false;
     "grafana" = config.snow.services.grafana.enable or false;
-    "ntfy" = config.services.observability-ntfy.enable or false;
-    "prometheus" = config.services.observability-prometheus.enable or false;
+    "ntfy" = config.snow.services.ntfy.enable or false;
+    "prometheus" = config.snow.services.prometheus.enable or false;
     "loki" = config.snow.services.loki.enable or false;
     "home-assistant" = config.snow.services.home-assistant.enable or false;
     "node-red" = config.snow.services.node-red.enable or false;
