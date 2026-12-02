@@ -10,11 +10,11 @@
     "bookstack" = config.snow.services.bookstack.enable or false;
     "wikijs" = config.snow.services.wiki-js.enable or false;
     "zola" = config.snow.services.zola.enable or false;
-    "alertmanager" = config.services.observability-alertmanager.enable or false;
-    "grafana" = config.services.observability-grafana.enable or false;
+    "alertmanager" = config.snow.services.alertmanager.enable or false;
+    "grafana" = config.snow.services.grafana.enable or false;
     "ntfy" = config.services.observability-ntfy.enable or false;
     "prometheus" = config.services.observability-prometheus.enable or false;
-    "loki" = config.services.observability-loki.enable or false;
+    "loki" = config.snow.services.loki.enable or false;
     "home-assistant" = config.snow.services.home-assistant.enable or false;
     "node-red" = config.snow.services.node-red.enable or false;
     "syncthing" = config.snow.services.syncthing.enable or false;

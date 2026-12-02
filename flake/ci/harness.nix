@@ -3,6 +3,11 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      grafana = ["servc--grafana"];
+      alertmanager = ["servc--alertmanager"];
+      loki = ["servc--loki"];
+      alloy = ["servc--alloy"];
+      host-exporters = ["servc--host-exporters"];
       fleet-gitops = ["servc--fleet-gitops"];
       comfyui = ["servc--comfyui" "servc--comfyui-extensions" "servc--comfyui-models"];
       homepage = ["servc--homepage"];
