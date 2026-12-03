@@ -47,7 +47,7 @@
   mkBackupExporterScript = pkgs.writeShellScript "backup-exporter" ''
     set -euo pipefail
 
-    METRICS_DIR="${config.snow.services.host-exporters.nodeExporter.textfileDir}"
+    METRICS_DIR="${config.snow.services.prometheus.maintenance.textfileDir}"
     METRICS_FILE="$METRICS_DIR/backup_metrics.prom"
     mkdir -p "$METRICS_DIR"
 

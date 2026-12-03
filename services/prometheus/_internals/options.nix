@@ -119,6 +119,12 @@
     description = "Enable Prometheus Node Exporter for system metrics";
   };
 
+  nodeExporterPort = lib.mkOption {
+    type = lib.types.port;
+    default = 9100;
+    description = "Port of the node exporter that Prometheus scrapes on localhost. The stack sets it from host-exporters.";
+  };
+
   uid = lib.mkOption {
     type = lib.types.nullOr lib.types.int;
     default = null;
@@ -166,6 +172,11 @@
   # Maintenance options (defined inline)
   maintenance = {
     enable = lib.mkEnableOption "maintenance observability exporters and alerts";
+    textfileDir = lib.mkOption {
+      type = lib.types.str;
+      default = "/var/lib/node_exporter";
+      description = "Directory of the node exporter textfile collector that the maintenance exporter writes to.";
+    };
 
     expectedMounts = lib.mkOption {
       type = lib.types.listOf lib.types.str;

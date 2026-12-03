@@ -11,9 +11,6 @@
     options = import ./_internals/options.nix {inherit lib pkgs;};
     prometheusConfig = import ./_internals/config.nix {inherit config lib pkgs obsLib;};
   in {
-    imports = [
-      self.nixosModules.servc--host-exporters
-    ];
 
     options.snow.services.prometheus = options;
 

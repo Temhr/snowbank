@@ -43,7 +43,7 @@
       job_name = "node";
       static_configs = [
         {
-          targets = ["localhost:${toString config.snow.services.host-exporters.nodeExporter.port}"];
+          targets = ["localhost:${toString cfg.nodeExporterPort}"];
           labels = {
             instance = "localhost";
             alias = config.networking.hostName;

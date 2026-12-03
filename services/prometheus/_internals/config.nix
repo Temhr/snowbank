@@ -18,7 +18,7 @@ in {
       "d ${cfg.dataDir} 0770 prometheus prometheus -"
     ]
     ++ lib.optionals cfg.maintenance.enable [
-      "d ${config.snow.services.host-exporters.nodeExporter.textfileDir} 0755 prometheus prometheus -"
+      "d ${cfg.maintenance.textfileDir} 0755 prometheus prometheus -"
     ];
 
   # User configuration
@@ -97,15 +97,6 @@ in {
       OnBootSec = "15min";
       OnUnitActiveSec = "5min";
     };
-  };
-
-  # The node and smartctl exporters live in servc--host-exporters; map Prometheus' options onto it.
-  snow.services.host-exporters = {
-    nodeExporter.enable = lib.mkDefault cfg.enableNodeExporter;
-    nodeExporter.textfileDir = lib.mkIf cfg.maintenance.enable "/var/lib/node_exporter";
-    smartctl.enable = lib.mkDefault (cfg.maintenance.enable && cfg.maintenance.exporters.smartctl.enable);
-    smartctl.port = lib.mkDefault cfg.smartctlPort;
-    smartctl.devices = lib.mkDefault cfg.maintenance.exporters.smartctl.devices;
   };
 
   # Import exporter configurations
