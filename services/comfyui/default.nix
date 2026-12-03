@@ -24,6 +24,11 @@ in {
         # REQUIRED: Enable the service
         enable = lib.mkEnableOption "ComfyUI (GPU-accelerated for P5000)";
 
+        package = lib.mkOption {
+          type = lib.types.package;
+          description = "ComfyUI source package: a derivation providing share/comfyui. Required when the service is enabled.";
+        };
+
         # OPTIONAL: Port for ComfyUI (default: 8188)
         port = lib.mkOption {
           type = lib.types.port;
@@ -168,7 +173,7 @@ in {
         };
 
         script = ''
-          SRC="${pkgs.comfyui}/share/comfyui"
+          SRC="${cfg.package}/share/comfyui"
           DST="${cfg.dataDir}/comfyui"
           SENTINEL="${cfg.dataDir}/.comfyui-src"
 
@@ -230,7 +235,7 @@ in {
           set -e
           VENV="${cfg.dataDir}/venv"
           SENTINEL="$VENV/.setup-version"
-          WANT="${torchSpec} ${torchIndex} ${py} ${pkgs.comfyui}"
+          WANT="${torchSpec} ${torchIndex} ${py} ${cfg.package}"
 
           if [ -x "$VENV/bin/python" ] && [ "$(cat "$SENTINEL" 2>/dev/null)" = "$WANT" ]; then
             echo "Python env up to date — skipping"
@@ -365,7 +370,7 @@ This module provides ComfyUI with CUDA support for the NVIDIA Quadro P5000 GPU.
 
 PyTorch comes from PyTorch's cu126 wheel index into a venv (cu126 is the last
 build that still includes Pascal / sm_61; 2.14 is the last release with it).
-The ComfyUI source version is set in overlays/_comfyui-p5000.nix.
+The ComfyUI source version is whatever the `package` option provides.
 
 USAGE
 -----

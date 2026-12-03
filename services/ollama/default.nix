@@ -13,7 +13,7 @@ in {
     defaultPackage =
       if cfg.acceleration == "cpu"
       then pkgs.ollama
-      else pkgs.ollama-cuda-p5000;
+      else pkgs.ollama-cuda;
 
     resolvedPackage =
       if cfg.package != null
@@ -41,7 +41,7 @@ in {
       package = lib.mkOption {
         type = lib.types.nullOr lib.types.package;
         default = null;
-        description = "Override the Ollama package. If null, chosen automatically based on acceleration.";
+        description = "Override the Ollama package. If null, chosen automatically based on acceleration (pkgs.ollama, or pkgs.ollama-cuda for CUDA). Consumers with a custom CUDA build set this.";
       };
 
       ollamaPort = lib.mkOption {
