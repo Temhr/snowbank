@@ -3,6 +3,8 @@
 {self, inputs, lib, ...}: {
   perSystem = {system, ...}: let
     groups = {
+      state-backup = ["servc--state-backup"];
+      maintenance-log = ["servc--maintenance-log"];
       prometheus = ["servc--prometheus"];
       ntfy = ["servc--ntfy"];
       grafana = ["servc--grafana"];
