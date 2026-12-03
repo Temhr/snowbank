@@ -9,7 +9,6 @@
 
   # Import specialized configurations
   prometheusService = import ./services/prometheus.nix {inherit config lib pkgs obsLib;};
-  maintenanceExporters = import ./exporters/maintenance.nix {inherit config lib pkgs;};
   nginxConfig = import ./extras/nginx.nix {inherit config lib obsLib;};
 in {
   # Directory setup
@@ -88,8 +87,7 @@ in {
           fi
         '';
       };
-    }
-    // maintenanceExporters.services;
+    };
 
   systemd.timers.prometheus-tsdb-guard = {
     wantedBy = ["timers.target"];
@@ -98,9 +96,6 @@ in {
       OnUnitActiveSec = "5min";
     };
   };
-
-  # Import exporter configurations
-  services.prometheus.exporters = maintenanceExporters.exporters;
 
   # Nginx configuration
   services.nginx = nginxConfig;

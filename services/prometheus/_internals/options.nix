@@ -137,6 +137,12 @@
     description = "Pinned gid for the prometheus group.";
   };
 
+  ruleGroups = lib.mkOption {
+    type = lib.types.listOf lib.types.attrs;
+    default = [];
+    description = "Alert rule groups written to the rules directory (the stack supplies them).";
+  };
+
   extraScrapeConfigs = lib.mkOption {
     type = lib.types.listOf lib.types.attrs;
     default = [];

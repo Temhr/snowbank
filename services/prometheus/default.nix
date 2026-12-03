@@ -29,5 +29,4 @@
 
   # Exposed for flake/ci/observability-checks.nix, which consumes them by name.
   flake.lib.snow.prometheusRendered = import ./_internals/rendered.nix;
-  flake.lib.snow.prometheusMaintenanceAlerts = import ./_internals/maintenance-alerts.nix;
 }
