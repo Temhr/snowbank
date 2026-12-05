@@ -46,7 +46,7 @@
 
   runbookBaseUrl = lib.mkOption {
     type = lib.types.str;
-    default = "https://github.com/Temhr/snowstack/blob/main/stacks/observability/docs/runbooks/";
+    default = "https://github.com/Temhr/snowstack/blob/main/stacks/observability/docs/runbooks";
     description = "Base URL that alert `runbook` annotations link to. The alert name and `.md` are appended.";
   };
 
