@@ -224,6 +224,10 @@
                 url = "https://bitbra.in/atom.xml";
                 title = "Bit Brain (godot)";
               }
+              {
+                url = "https://selfh.st/rss/";
+                title = "Selfh.st newsletter (Ethan Sholly)";
+              }
             ];
           }
         ];
