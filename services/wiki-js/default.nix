@@ -207,6 +207,9 @@ in {
       services.wiki-js = {
         enable = true;
 
+        # Stay on Wiki.js v2; moving to v3 is a manual migration
+        package = pkgs.wiki-js;
+
         # Override state directory name if using custom path
         # This tells the module to use a different base directory
         stateDirectoryName =
