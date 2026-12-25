@@ -28,6 +28,17 @@
         ${lib.optionalString cfg.update.push "${sshEnv}${pkgs.git}/bin/git push"}
       fi
     '';
+
+    recoverScript = pkgs.writeShellScript "flakeUpdateRecover" ''
+      set -eu
+      # systemd sets MONITOR_* in units started through OnFailure=
+      if [ "''${MONITOR_EXIT_STATUS:-}" != "1" ]; then
+        echo "flake-update did not exit with status 1, not retrying"
+        exit 0
+      fi
+      ${pkgs.coreutils}/bin/rm -rf -- "''${HOME:?}/.cache/nix"
+      exec ${updateScript}
+    '';
   in {
     options.snow.services.fleet-gitops = {
       enable = mkEnableOption "the fleet GitOps timers";
@@ -105,6 +116,7 @@
         description = "Update flake and push to remote";
         after = ["sops-nix.service" "network-online.target"];
         wants = ["network-online.target"];
+        onFailure = ["flake-update-recover.service"];
         serviceConfig = {
           ExecStart = "${updateScript}";
           Type = "oneshot";
@@ -114,6 +126,18 @@
           TimeoutStartSec = "5min";
           KillMode = "process";
         };
+      };
+      systemd.services.flake-update-recover = mkIf cfg.update.enable {
+        description = "Clear the Nix cache and retry flake-update once";
+        after = ["sops-nix.service" "network-online.target"];
+        wants = ["network-online.target"];
+        serviceConfig =
+          config.systemd.services.flake-update.serviceConfig
+          // {
+            ExecStart = "${recoverScript}";
+            # an empty cache means everything is fetched again
+            TimeoutStartSec = "15min";
+          };
       };
 
       systemd.timers.${cfg.pull.unitName} = mkIf cfg.pull.enable {
